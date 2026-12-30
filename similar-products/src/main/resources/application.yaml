@@ -1,0 +1,26 @@
+server:
+  port: 5000
+
+spring:
+  application:
+    name: similar-products
+  threads:
+    virtual:
+      enabled: true
+
+product-api:
+  base-url: http://localhost:3001
+  connect-timeout: 500ms
+  # Products that exceed this timeout are left out of the response
+  read-timeout: 2s
+  cache:
+    # After this time, the next request triggers a background reload
+    refresh-after: 5s
+    # After this time, the cached value is discarded
+    expire-after: 10s
+    max-size: 10000
+
+logging:
+  level:
+    # ProductApiClient already logs these errors, so this avoids duplicated stack traces
+    com.github.benmanes.caffeine: error
